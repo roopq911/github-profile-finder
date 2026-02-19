@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔍 GitHub Profile Finder</h1>
+            <p class="subtitle">Search for any GitHub user and explore their profile</p>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter GitHub username..." 
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <span>🔍</span> Search
+                </button>
+            </div>
+            <div class="popular-users">
+                <span>Try:</span>
+                <button class="user-chip" onclick="searchUser('torvalds')">torvalds</button>
+                <button class="user-chip" onclick="searchUser('gaearon')">gaearon</button>
+                <button class="user-chip" onclick="searchUser('tj')">tj</button>
+                <button class="user-chip" onclick="searchUser('sindresorhus')">sindresorhus</button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching profile...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">❌</span>
+            <p id="errorText">User not found!</p>
+        </div>
+
+        <!-- Profile Card -->
+        <section class="profile-card" id="profileCard">
+            <div class="profile-header">
+                <img src="" alt="Profile Avatar" id="avatar" class="avatar">
+                <div class="profile-info">
+                    <h2 id="name">--</h2>
+                    <a href="" target="_blank" id="username" class="username">@--</a>
+                    <p id="bio" class="bio">No bio available</p>
+                    <div class="location" id="locationDiv">
+                        <span>📍</span>
+                        <span id="location">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="repos">0</div>
+                    <div class="stat-label">Repositories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="followers">0</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="following">0</div>
+                    <div class="stat-label">Following</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="gists">0</div>
+                    <div class="stat-label">Gists</div>
+                </div>
+            </div>
+
+            <div class="profile-details">
+                <div class="detail-item" id="companyDiv">
+                    <span class="detail-icon">🏢</span>
+                    <span id="company">--</span>
+                </div>
+                <div class="detail-item" id="blogDiv">
+                    <span class="detail-icon">🔗</span>
+                    <a href="" target="_blank" id="blog">--</a>
+                </div>
+                <div class="detail-item" id="twitterDiv">
+                    <span class="detail-icon">🐦</span>
+                    <a href="" target="_blank" id="twitter">--</a>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">📅</span>
+                    <span id="created">Joined --</span>
+                </div>
+            </div>
+
+            <a href="" target="_blank" id="profileLink" class="view-profile-btn">
+                View Full Profile on GitHub →
+            </a>
+        </section>
+
+        <!-- Repositories Section -->
+        <section class="repos-section" id="reposSection">
+            <div class="repos-header">
+                <h2>📂 Latest Repositories</h2>
+                <div class="repo-sort">
+                    <select id="sortRepos">
+                        <option value="created">Recently Created</option>
+                        <option value="updated">Recently Updated</option>
+                        <option value="pushed">Recently Pushed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="repos-grid" id="reposGrid"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
